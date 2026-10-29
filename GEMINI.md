@@ -26,3 +26,8 @@ Because `GEMINI.md` files load hierarchically by walking up ancestor directories
 - **`research` Subagent + `flash`**: Use for multi-module exploration (tracing flows across `src/` and `extension/`, summarizing `docs/` or test suites).
 - **Subagent Boundaries**: `research` subagents remain strictly read-only with no network access and must never read `.env.local` or credentials.
 - **On-Demand Skills**: Activate `.agents/skills/*` (`targeted-verification`, `moodle-extension-bridge`, `security-gdpr-audit`, `bilingual-i18n-check`) only when the current task requires them.
+
+## Project Memory & Multi-Agent Continuity (`docs/project-memory/`)
+- **Startup Entry Point**: At the start of every task, read `docs/project-memory/CURRENT_STATE.md` first.
+- **Selective Context Loading**: Never load all files in `docs/project-memory/` automatically. Read only the specific document and sections relevant to the current task (`PROJECT_OVERVIEW.md`, `IMPLEMENTED.md`, `ROADMAP.md`, `DECISIONS.md`, `KNOWN_ISSUES.md`, `BUSINESS_PLAN.md`, `LEGAL_COMPLIANCE.md`, `AI_ROUTER_PLAN.md`).
+- **Post-Phase Updates**: After completing and verifying a phase or change, update `CURRENT_STATE.md` and the affected `docs/project-memory/*.md` sections with concrete evidence from code paths, tests, and Git commits.
