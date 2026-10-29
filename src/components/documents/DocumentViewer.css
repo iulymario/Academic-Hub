@@ -1,0 +1,79 @@
+/* Semantic tokens are override points for future themes; Cyber-Teal remains the fallback. */
+.document-viewer {
+  --viewer-surface: var(--ah-surface-elevated, #17221b);
+  --viewer-panel: var(--ah-surface, #101713);
+  --viewer-text: var(--ah-text-primary, #e1ede6);
+  --viewer-muted: var(--ah-text-muted, #acc2b4);
+  --viewer-border: var(--ah-border, #486c55);
+  --viewer-accent: var(--ah-accent, #81e8b8);
+  background: var(--viewer-surface); color: var(--viewer-text); border-color: var(--viewer-border);
+  width: min(1100px, calc(100% - 24px));
+}
+.document-viewer .document-modal-heading { position: sticky; top: -24px; background: var(--viewer-surface); padding: 8px 0; z-index: 1; }
+.viewer-privacy, .viewer-muted { color: var(--viewer-muted); font-size: 12px; margin-bottom: 14px; }
+.viewer-unsupported { padding: 22px 16px; background: var(--viewer-panel); border: 1px solid var(--viewer-border); border-radius: 10px; }
+.viewer-unsupported p { margin-top: 8px; color: var(--viewer-muted); }
+.document-viewer .document-text { color: var(--viewer-text); background: var(--viewer-panel); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60dvh; overflow: auto; }
+.document-viewer .document-image { display: block; max-width: 100%; max-height: 65dvh; object-fit: contain; margin: auto; }
+.document-viewer .muted, .document-viewer .pdf-controls { color: var(--viewer-muted); }
+.document-viewer .secondary { background: var(--viewer-panel); color: var(--viewer-text); border-color: var(--viewer-border); }
+.document-viewer .secondary:hover { background: var(--ah-surface-hover, #233a2c); }
+.document-viewer :focus-visible { outline-color: var(--viewer-accent); }
+.pdf-zoom-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.pdf-zoom-controls > span { min-width: 50px; text-align: center; font-variant-numeric: tabular-nums; }
+.pdf-viewer .pdf-canvas-container { max-height: 62dvh; background: var(--viewer-panel, #101713); }
+.pdf-viewer .pdf-canvas-container canvas { max-width: none; height: auto; }
+.activity-document-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 380px; }
+.activity-document-actions button { background: transparent; font: inherit; font-size: 11px; }
+.activity-document-actions .activity-open-link { color: var(--ah-accent-text, #b4edcf); border-color: var(--ah-border, #395849); }
+.activity-document-actions .activity-open-link:hover { background: var(--ah-surface-hover, #244633); color: var(--ah-text-primary, #e0fbe8); }
+.activity-action-error { width: 100%; color: var(--ah-error-text, #fda4af); font-size: 11px; }
+.activity-file-status.is-available { color: var(--ah-success-text, #6ee7b7); }
+@media (max-width: 800px) { .activity-document-actions { max-width: 220px; } }
+@media (max-width: 600px) {
+  .activity-document-actions { grid-column: 2; justify-content: flex-start; max-width: none; }
+  .activity-document-actions .activity-open-link { min-height: 38px; }
+  .document-viewer { width: calc(100% - 16px); padding: 16px; }
+  .document-viewer .document-modal-heading { top: -16px; }
+  .pdf-controls, .pdf-zoom-controls { gap: 8px; }
+  .pdf-controls > span { flex-basis: 100%; order: -1; }
+  .document-viewer .document-modal-actions .button { flex: 1 1 130px; }
+}
+
+/* The dialog owns the viewport; only the document pane scrolls. */
+.document-modal.document-viewer { width: 95vw; height: 95dvh; max-width: none; max-height: 95dvh; padding: 12px 16px; overflow: hidden; }
+.document-modal.document-viewer[open] { display: flex; flex-direction: column; gap: 8px; }
+.document-modal.document-viewer.viewer-fullscreen { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+.document-viewer .document-modal-heading { position: static; padding: 0; margin: 0; flex: none; gap: 10px; }
+.document-viewer .document-modal-heading h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-heading-actions { display: flex; gap: 6px; flex: none; }
+.document-viewer .viewer-privacy { margin: 0; flex: none; }
+.viewer-content { flex: 1; min-height: 0; min-width: 0; overflow: auto; }
+.document-viewer .document-modal-actions { flex: none; margin: 0; padding-top: 4px; gap: 8px; }
+.document-viewer .document-modal-actions .button { min-height: 34px; padding: 7px 12px; }
+.document-viewer .document-image { max-height: 100%; }
+.document-viewer .document-text { max-height: none; min-height: 100%; margin: 0; }
+.pdf-viewer { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.pdf-toolbar { flex: none; position: sticky; top: 0; z-index: 2; background: var(--viewer-surface, #17221b); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 6px 0; }
+.pdf-viewer .pdf-controls, .pdf-viewer .pdf-zoom-controls { margin: 0; gap: 6px; }
+.pdf-toolbar .button { min-height: 34px; padding: 6px 10px; font-size: 12px; }
+.pdf-controls > span { min-width: 90px; font-variant-numeric: tabular-nums; }
+.pdf-jump, .pdf-jump label { display: flex; align-items: center; gap: 6px; }
+.pdf-jump input { width: 64px; min-height: 34px; padding: 4px 6px; border: 1px solid var(--viewer-border, #486c55); border-radius: 6px; background: var(--viewer-panel, #101713); color: var(--viewer-text, #e1ede6); }
+.pdf-viewer .pdf-canvas-container { flex: 1; min-height: 0; max-height: none; padding: 12px; border-radius: 6px; overflow: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.pdf-page-stack { width: max-content; min-height: 100%; }
+.pdf-page { position: relative; margin-inline: auto; background: white; box-shadow: 0 2px 8px #0006; }
+.pdf-viewer .pdf-page canvas { display: block; margin: 0; max-width: none; }
+.pdf-page-message { position: absolute; inset: 0; display: grid; place-content: center; padding: 12px; color: #24382d; }
+.document-viewer :focus-visible { outline: 2px solid var(--viewer-accent); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .document-modal.document-viewer { width: 100vw; height: 100dvh; max-height: 100dvh; padding: 8px; border-radius: 0; }
+  .document-viewer .viewer-privacy { font-size: 10px; }
+  .pdf-toolbar { gap: 6px; }
+  .pdf-viewer .pdf-controls { justify-content: center; }
+  .pdf-controls > span { flex-basis: auto; order: 0; }
+  .pdf-viewer .pdf-zoom-controls { justify-content: center; }
+  .pdf-toolbar .button { padding: 6px 8px; }
+  .document-viewer .pdf-canvas-container { padding: 6px; }
+  .document-viewer .document-modal-actions .button { flex: 1 1 130px; }
+}

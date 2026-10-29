@@ -1,0 +1,18 @@
+.folder-details-modal { width: min(960px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
+.folder-details-modal .document-modal-heading h2 { min-width: 0; overflow-wrap: break-word; }
+.folder-file-list { list-style: none; margin: 16px 0 0; padding: 0; min-width: 0; }
+.folder-file-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); align-items: start; gap: 16px; padding: 16px 0; border-top: 1px solid var(--ah-border, #30483b); }
+.folder-file-info { min-width: 0; }
+.folder-file-name { display: block; color: var(--ah-text-primary, #e1ede6); font-size: 14px; line-height: 1.55; font-weight: 600; white-space: normal; word-break: normal; overflow-wrap: break-word; }
+.folder-file-info small { display: block; margin-top: 7px; font-size: 12px; color: var(--ah-text-muted, #a9c1b2); }
+.folder-details-modal .activity-document-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: start; min-width: 0; max-width: 100%; gap: 8px; grid-column: auto; }
+.folder-details-modal .activity-document-actions .activity-open-link { white-space: normal; text-align: center; min-width: 0; max-width: 100%; flex: 0 1 auto; min-height: 38px; line-height: 1.4; }
+.folder-details-modal .activity-action-error { width: 100%; word-break: normal; overflow-wrap: break-word; }
+.folder-download-feedback { margin-top: 12px; font-size: 12px; color: var(--ah-text-muted, #a9c1b2); }
+.folder-details-modal :focus-visible { outline: 2px solid var(--ah-accent, #7df3c2); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .folder-details-modal { width: calc(100vw - 20px); max-width: calc(100vw - 20px); padding: 16px; }
+  .folder-file-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .folder-details-modal .activity-document-actions { justify-content: flex-start; width: 100%; }
+  .folder-file-name { font-size: 14px; }
+}

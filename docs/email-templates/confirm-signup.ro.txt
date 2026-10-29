@@ -1,0 +1,9 @@
+Academic Hub
+
+Confirmă adresa de email
+
+Bine ai venit în Academic Hub. Confirmă adresa de email pentru a-ți activa contul și a continua către panoul tău de studiu.
+
+Confirmă emailul: {{ .ConfirmationURL }}
+
+Deschide linkul în același browser și pe același dispozitiv în care te-ai înregistrat. Dacă nu ai solicitat acest cont, poți ignora acest mesaj.

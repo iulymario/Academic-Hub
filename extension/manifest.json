@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Academic Hub — UNITBV",
+  "version": "0.6.0",
+  "description": "Explicit UNITBV metadata synchronization and confirmed local document downloads.",
+  "minimum_chrome_version": "102",
+  "permissions": [
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://elearning.unitbv.ro/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Academic Hub"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "externally_connectable": {
+    "matches": [
+      "http://localhost/extension-import",
+      "http://127.0.0.1/extension-import"
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}

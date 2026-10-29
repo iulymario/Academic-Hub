@@ -1,0 +1,13 @@
+.time-picker { border:0; padding:0; min-width:0; }
+.time-picker legend { color:var(--ah-text-muted,#acc2b4); font-size:12px; margin-bottom:10px; }
+.time-picker legend span { font-size:11px; margin-left:6px; }
+.time-picker-controls { display:flex; gap:8px; align-items:center; color:var(--ah-accent,#81e8b8); font-size:20px; }
+.time-picker-controls .ah-select-trigger { min-height:48px; font-size:17px; font-variant-numeric:tabular-nums; }
+.planner-task { gap:16px; }
+.planner-task .task-info { min-width:0; flex:1; }
+.planner-task .task-info h3 { overflow-wrap:anywhere; line-height:1.5; }
+.planner-task .task-info p { line-height:1.6; overflow-wrap:anywhere; }
+.planner-task .task-date { flex-shrink:0; display:flex; flex-direction:column; align-items:flex-start; gap:5px; padding:10px 14px; border:1px solid var(--ah-border,#365849); border-radius:10px; background:var(--ah-surface,#14251f); color:var(--ah-text-primary,#e1ede6); font-size:14px; line-height:1.4; }
+.planner-task .task-date small { color:var(--ah-accent,#81e8b8); font-size:17px; font-weight:650; font-variant-numeric:tabular-nums; }
+.planner-task .delete-button { margin-left:8px; width:44px; height:44px; flex-shrink:0; }
+@media(max-width:600px) { .planner-task { display:grid; grid-template-columns:28px minmax(0,1fr) 44px; gap:10px; } .planner-task .task-info { grid-column:2; } .planner-task .task-date { grid-column:2; grid-row:2; width:fit-content; } .planner-task .delete-button { grid-column:3; grid-row:1 / span 2; margin:0; } }
